@@ -1,0 +1,7 @@
+polars
+pyarrow
+pandas
+plotly>=6
+huggingface_hub
+statsforecast
+chronos-forecasting>=3

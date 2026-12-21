@@ -1,0 +1,3 @@
+polars
+plotly>=6
+numpy

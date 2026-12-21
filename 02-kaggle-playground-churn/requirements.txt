@@ -1,0 +1,8 @@
+polars
+plotly>=6
+numpy
+scikit-learn
+lightgbm
+kagglehub
+kaggle>=2.2.5
+six

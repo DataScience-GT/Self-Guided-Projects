@@ -29,8 +29,9 @@
 # %% [markdown]
 # ## 0. Set up the GPU
 #
-# Training needs a GPU. In Colab, open **Runtime > Change runtime type**, choose **T4 GPU** and save.
-# The runtime restarts, so run the install cell at the top again. The cell below tells you what it found.
+# Training needs a GPU. The Colab link opens this notebook on a T4 GPU, and the cell below tells you what it found.
+# If it prints `cpu`, open **Runtime > Change runtime type**, choose **T4 GPU** and save. The runtime restarts,
+# so run the install cell at the top again.
 # The notebook also runs on a CPU, but training and evaluation would be far too slow to be useful.
 
 # %%

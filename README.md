@@ -24,7 +24,9 @@ Start with 01 if you are new to Python data work. 02 is the best next step if yo
 ## How to run a project
 
 - **Colab (easiest):** open the project's notebook and click the *Open in Colab* badge at the top. The first code
-  cell installs what the notebook needs. For GPU projects, pick *Runtime > Change runtime type > T4 GPU*.
+  cell installs what the notebook needs. GPU projects (03, 06, 07, 08) open on a free T4 GPU runtime by
+  themselves; if Colab has no free GPU for you right then, it falls back to CPU and you can switch later with
+  *Runtime > Change runtime type > T4 GPU*.
 - **Locally:** use Python 3.12 or newer, then `pip install -r <project>/requirements.txt` and open the notebook in
   Jupyter or VS Code.
 

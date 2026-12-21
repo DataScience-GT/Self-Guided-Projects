@@ -15,8 +15,9 @@
 # **You will practice:** Polars for loading and wrangling, TF-IDF and logistic regression, macro-F1 and confusion
 # matrices, tokenizers, the Hugging Face `Trainer`, error analysis, and inference with a `pipeline`.
 #
-# **Before you start:** fine-tuning needs a GPU. In Colab, choose Runtime > Change runtime type > T4 GPU first.
-# Changing it later restarts the runtime and you lose your variables. No GPU? Sections 1 to 7 still work, and
+# **Before you start:** fine-tuning needs a GPU. The Colab link opens this notebook on a T4 GPU. If you opened it
+# another way, choose Runtime > Change runtime type > T4 GPU before running anything: changing it later restarts
+# the runtime and you lose your variables. No GPU? Sections 1 to 7 still work, and
 # section 8 has a `LIMIT` setting that lets you try the whole pipeline on a small slice of the data.
 #
 # Each exercise has an empty cell for your code. Try it yourself first, then open the solution toggle below it.

@@ -36,6 +36,8 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO = "DataScience-GT/Self-Guided-Projects"
 MARKER = re.compile(r"^# %%(?: \[(\w+)\])?\s*(.*)$")
 SMOKE = re.compile(r"\s*# smoke: (.*)$")
+# Projects that train or run models on a GPU. Their notebooks ask Colab for a free T4 runtime when opened.
+GPU_PROJECTS = {"03", "06", "07", "08"}
 
 
 def projects():
@@ -87,6 +89,11 @@ def build(project, answers=False, smoke=False):
         "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
         "language_info": {"name": "python"},
     }
+    gpu = project.name[:2] in GPU_PROJECTS
+    if gpu:
+        # The same fields Colab saves after Runtime > Change runtime type > T4 GPU.
+        nb.metadata["accelerator"] = "GPU"
+        nb.metadata["colab"] = {"gpuType": "T4", "provenance": []}
 
     for i, (kind, title, body) in enumerate(cells):
         if kind == "markdown":
@@ -102,11 +109,19 @@ def build(project, answers=False, smoke=False):
         if i == 0 and not answers:
             # Right after the title cell: open-in-Colab badge, then the install cell.
             url = f"https://colab.research.google.com/github/{REPO}/blob/main/{project.name}/{project.name}.ipynb"
-            nb.cells.append(new_markdown_cell(
-                f"[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)]({url})"
-            ))
+            badge = f"[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)]({url})"
+            if gpu:
+                badge += (
+                    "\n\nThe Colab link opens this notebook on a free **T4 GPU**. If Colab says no GPU is available"
+                    " (the free quota resets after a while), check *Runtime > Change runtime type* later, or keep"
+                    " going on CPU with the smaller settings the notebook suggests."
+                )
+            nb.cells.append(new_markdown_cell(badge))
             # Quoted, or the shell reads "pkg>=6" as a redirect.
             nb.cells.append(new_code_cell("%pip install -q " + " ".join(f'"{r}"' for r in reqs)))
+    # Fixed ids, so rebuilding an unchanged project leaves its notebook unchanged in git.
+    for i, cell in enumerate(nb.cells):
+        cell.id = f"cell-{i}"
     return nb
 
 

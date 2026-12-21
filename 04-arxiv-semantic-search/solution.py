@@ -89,10 +89,16 @@ def api_get(params, retries=6):
 
 
 # %% [markdown]
-# Let's look at the raw response for two papers before we parse anything.
+# Let's look at the raw response for two papers before we parse anything. It is saved next to `CACHE`, so a rerun
+# does not need arXiv again.
 
 # %%
-raw = api_get({"search_query": QUERY, "sortBy": "submittedDate", "sortOrder": "descending", "start": 0, "max_results": 2})
+RAW = CACHE.with_suffix(".xml")
+if RAW.exists():
+    raw = RAW.read_bytes()
+else:
+    raw = api_get({"search_query": QUERY, "sortBy": "submittedDate", "sortOrder": "descending", "start": 0, "max_results": 2})
+    RAW.write_bytes(raw)
 print(raw.decode("utf-8")[:1800])
 
 # %% [markdown]

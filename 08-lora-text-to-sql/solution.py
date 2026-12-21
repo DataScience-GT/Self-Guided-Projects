@@ -333,8 +333,11 @@ def run_sql(con, sql, seconds=2):
 # %% [markdown]
 # Now the two metrics. Write three functions:
 #
-# 1. `normalize_sql(sql)` for the second metric, **normalized exact match**: lowercase, strip spaces and a trailing `;`,
-#    collapse runs of whitespace, remove the spaces around `( ) , = < > !`, and treat `"` like `'`.
+# 1. `normalize_sql(sql)` for the second metric, **normalized exact match**: strip spaces and a trailing `;`, and treat
+#    `"` like `'`. Outside quoted values, also lowercase, collapse runs of whitespace and remove the spaces around
+#    `( ) , = < > !`. Leave the text inside quotes alone: SQLite compares text case by case, so `'Alice'` and
+#    `'alice'` are different answers. Hint: `re.split(r"""("[^"]*"|'[^']*')""", sql)` puts the quoted values at
+#    the odd positions of the list.
 # 2. `same_rows(gold, gold_rows, pred_rows)`: True if the two result lists hold the same rows. Order only matters
 #    when the gold query has an `ORDER BY`; otherwise compare them sorted (hint: `sorted(rows, key=repr)`).
 # 3. `score(context, gold, pred)`: build the database with `make_db(context, gold)`, run both queries with
@@ -344,8 +347,13 @@ def run_sql(con, sql, seconds=2):
 
 # %% [exercise] The two metrics
 def normalize_sql(sql):
-    sql = re.sub(r"\s+", " ", sql.strip().rstrip(";")).lower().replace('"', "'")
-    return re.sub(r"\s*([(),=<>!])\s*", r"\1", sql)
+    parts = re.split(r"""("[^"]*"|'[^']*')""", sql.strip().rstrip(";"))
+    for i, part in enumerate(parts):
+        if i % 2:
+            parts[i] = "'" + part[1:-1] + "'"  # a quoted value: keep its text, unify the quote
+        else:
+            parts[i] = re.sub(r"\s*([(),=<>!])\s*", r"\1", re.sub(r"\s+", " ", part).lower())
+    return "".join(parts).strip()
 
 
 def same_rows(gold, gold_rows, pred_rows):

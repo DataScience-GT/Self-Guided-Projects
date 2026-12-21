@@ -36,6 +36,8 @@ Each project folder holds `solution.py` (the answer key, written in "percent" ce
 `requirements.txt`. The notebook is generated from them, so edit `solution.py` and never the `.ipynb` by hand.
 
 ```
+pip install -r tools/requirements.txt         # what build.py needs
+pip install -r 03-emotion-classification-modernbert/requirements.txt   # plus a project's own packages for --check
 python tools/build.py              # regenerate every notebook
 python tools/build.py --check 03   # run project 03's answer key end to end in a fresh kernel
 ```

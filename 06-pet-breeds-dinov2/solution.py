@@ -441,7 +441,9 @@ print(f"precision at 5: {precision_at_5:.3f}")
 # %% [markdown]
 # ## 14. Go further
 #
-# No solutions for these: they are yours to explore.
+# No solutions for these: they are yours to explore. One catch: `embed` reuses its saved file whenever the model, `name`
+# and photo count match. When you change *how* embeddings are made (crops, patch tokens), pass a new `name` such as
+# `"train_nocrop"`, or delete the `emb_*.npy` files, or you will get the old embeddings back.
 #
 # - **Fine-tune.** Unfreeze the last block of DINOv2 (or add [LoRA](https://huggingface.co/docs/peft) adapters) and train it
 #   with a small learning rate for a few epochs. How much does it beat the probe, and what did it cost in time?

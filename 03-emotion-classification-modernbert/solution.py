@@ -629,6 +629,6 @@ print("macro-F1 balanced:", round(f1_score(y_val, balanced_pred, average="macro"
 #   section 7 led you to expect.
 # - The `unsplit` configuration of the dataset has 416,809 tweets. Train both models on more data and see whether
 #   the gap between them grows or shrinks. It may contain tweets from the validation and test sets, so remove them
-#   first with a semi join, as in section 5.
+#   first with an anti join (`how="anti"` keeps only the rows with no match) against the validation and test texts.
 # - Write up your best result as a short post with two charts and one table. Clear communication is half of data
 #   science.

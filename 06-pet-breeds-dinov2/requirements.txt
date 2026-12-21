@@ -1,0 +1,9 @@
+datasets
+transformers~=5.0
+torch
+torchvision
+scikit-learn~=1.10
+polars
+numpy
+matplotlib
+pillow

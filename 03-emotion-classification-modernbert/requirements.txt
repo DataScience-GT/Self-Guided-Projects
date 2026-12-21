@@ -1,0 +1,7 @@
+polars
+plotly>=6
+scikit-learn
+torch
+transformers>=4.48
+datasets
+accelerate
